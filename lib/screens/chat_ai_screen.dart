@@ -1,4 +1,7 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+
 import '../services/gemini_service.dart';
 
 class ChatMessage {
@@ -22,13 +25,19 @@ class _ChatAiScreenState extends State<ChatAiScreen> {
 
   final List<ChatMessage> _messages = [
     ChatMessage(
-      text:
-          'Halo! Selamat datang di Asisten Camping Nirankara Outdoor. Mau camping ke mana, berapa orang, dan berapa hari? Aku bantu pilihkan alat yang pas!',
+      text: 'Halo! Selamat datang di Asisten Camping Nirankara Outdoor. Mau camping ke mana, berapa orang, dan berapa hari? Aku bantu pilihkan alat yang pas!',
       isUser: false,
     ),
   ];
 
   bool _isLoading = false;
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    _pesanController.dispose();
+    super.dispose();
+  }
 
   Future<void> _kirimPesan() async {
     final teks = _pesanController.text.trim();
@@ -53,7 +62,7 @@ class _ChatAiScreenState extends State<ChatAiScreen> {
   }
 
   void _scrollKeBawah() {
-    Future.delayed(const Duration(milliseconds: 100), () {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
@@ -90,46 +99,57 @@ class _ChatAiScreenState extends State<ChatAiScreen> {
         children: [
           // Area Daftar Chat (ListView.builder)
           Expanded(
-            child: ListView.builder(
-              controller: _scrollController,
-              padding: const EdgeInsets.all(16),
-              itemCount: _messages.length,
-              itemBuilder: (context, index) {
-                final chat = _messages[index];
-                return Align(
-                  alignment:
-                      chat.isUser ? Alignment.centerRight : Alignment.centerLeft,
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(vertical: 6),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 10,
-                    ),
-                    constraints: BoxConstraints(
-                      maxWidth: MediaQuery.of(context).size.width * 0.78,
-                    ),
-                    decoration: BoxDecoration(
-                      color: chat.isUser
-                          ? const Color(0xFF7B904B)
-                          : const Color(0xFFE4E9DC),
-                      borderRadius: BorderRadius.only(
-                        topLeft: const Radius.circular(16),
-                        topRight: const Radius.circular(16),
-                        bottomLeft: Radius.circular(chat.isUser ? 16 : 4),
-                        bottomRight: Radius.circular(chat.isUser ? 4 : 16),
+            child: ScrollConfiguration(
+              behavior: ScrollConfiguration.of(context).copyWith(
+                dragDevices: {PointerDeviceKind.touch, PointerDeviceKind.mouse},
+              ),
+              child: ListView.builder(
+                controller: _scrollController,
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
+                padding: const EdgeInsets.all(16),
+                itemCount: _messages.length,
+                itemBuilder: (context, index) {
+                  final chat = _messages[index];
+                  return Align(
+                    alignment: chat.isUser
+                        ? Alignment.centerRight
+                        : Alignment.centerLeft,
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
+                      constraints: BoxConstraints(
+                        maxWidth: MediaQuery.of(context).size.width * 0.78,
+                      ),
+                      decoration: BoxDecoration(
+                        color: chat.isUser
+                            ? const Color(0xFF7B904B)
+                            : const Color(0xFFE4E9DC),
+                        borderRadius: BorderRadius.only(
+                          topLeft: const Radius.circular(16),
+                          topRight: const Radius.circular(16),
+                          bottomLeft: Radius.circular(chat.isUser ? 16 : 4),
+                          bottomRight: Radius.circular(chat.isUser ? 4 : 16),
+                        ),
+                      ),
+                      child: SelectableText(
+                        chat.text,
+                        style: TextStyle(
+                          color: chat.isUser
+                              ? Colors.white
+                              : const Color(0xFF1E2611),
+                          fontSize: 14,
+                          height: 1.4,
+                        ),
                       ),
                     ),
-                    child: Text(
-                      chat.text,
-                      style: TextStyle(
-                        color: chat.isUser ? Colors.white : const Color(0xFF1E2611),
-                        fontSize: 14,
-                        height: 1.4,
-                      ),
-                    ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
           ),
 

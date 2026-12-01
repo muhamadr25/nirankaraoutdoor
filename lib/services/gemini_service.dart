@@ -7,7 +7,12 @@ class GeminiService {
   final String _apiKey = dotenv.env['GEMINI_API_KEY'] ?? '';
 
   // Menggunakan model resmi yang dikenali oleh API Key kamu
-  final List<String> _daftarModel = ['gemini-3.8-flash'];
+  final List<String> _daftarModel = [
+    'gemini-3.5-flash-lite',
+    'gemini-3.6-flash',
+    'gemini-3.1-flash-lite',
+    'gemini-3.8-flash',
+  ];
 
   GenerativeModel _buatModel(String namaModel) {
     return GenerativeModel(

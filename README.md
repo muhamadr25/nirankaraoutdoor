@@ -29,11 +29,11 @@ Aplikasi mobile berbasis **Flutter** untuk penyewaan perlengkapan camping dan ke
 
 | Splash Screen | Halaman Login | Halaman Register | Katalog Alat (GridView) |
 | :---: | :---: | :---: | :---: |
-| <img width="220" alt="Splash Screen" src="link_gambar_splash" /> | <img width="220" alt="Login" src="link_gambar_login" /> | <img width="220" alt="Register" src="link_gambar_register" /> | <img width="220" alt="Katalog" src="link_gambar_katalog" /> |
+| <img width="220" alt="Splash Screen" src=<img width="438" height="940" alt="Screenshot 2026-12-01 164058" src="https://github.com/user-attachments/assets/9355a910-a65b-4ee2-9bb5-a54dd7749e47" /> | <img width="220" alt="Login" src=img width="451" height="943" alt="Screenshot 2026-12-01 164112" src="https://github.com/user-attachments/assets/639160f3-4743-4dcc-b04f-1724ff9f9c34" /> | <img width="220" alt="Register" src=img width="445" height="937" alt="Screenshot 2026-12-01 164123" src="https://github.com/user-attachments/assets/7d20dd6c-654b-4e33-9701-2c4063d74b94" /> | <img width="220" alt="Katalog" src=img width="421" height="925" alt="Screenshot 2026-12-01 164141" src="https://github.com/user-attachments/assets/df87df72-68a1-4d06-a484-eca55c82d686" /> |
 
 | Detail Perlengkapan | Asisten AI (Input) | Asisten AI (Rekomendasi) | Profil & About |
 | :---: | :---: | :---: | :---: |
-| <img width="220" alt="Detail Produk" src="link_gambar_detail" /> | <img width="220" alt="Chat AI Input" src="link_gambar_ai_input" /> | <img width="220" alt="Chat AI Output" src="link_gambar_ai_output" /> | <img width="220" alt="Profil About" src="link_gambar_about" /> |
+| <img width="220" alt="Detail Produk" src=img width="445" height="938" alt="Screenshot 2026-12-01 164155" src="https://github.com/user-attachments/assets/dcae9cd1-fca1-4257-955f-de076564e435" /> | <img width="220" alt="Chat AI Input" src=img width="442" height="941" alt="Screenshot 2026-12-01 164214" src="https://github.com/user-attachments/assets/a4e88d5b-283c-4b58-821b-d96e9753c85a" /> | <img width="220" alt="Chat AI Output" src="link_gambar_ai_output" /> | <img width="220" alt="Profil About" src=img width="435" height="930" alt="Screenshot 2026-12-01 164229" src="https://github.com/user-attachments/assets/45898027-ae6e-4990-bfee-1421394b19f0" /> |
 
 ---
 
@@ -46,3 +46,13 @@ Demi menjaga keamanan kredensial, **file `.env` yang berisi API Key Google Gemin
 3. Isi variabel `GEMINI_API_KEY` di dalam file `.env` dengan kunci milik Anda:
    ```env
    GEMINI_API_KEY=MASUKKAN_API_KEY_GEMINI_ANDA
+
+
+
+
+
+
+
+
+
+   

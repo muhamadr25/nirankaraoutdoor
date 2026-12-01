@@ -29,11 +29,11 @@ Aplikasi mobile berbasis **Flutter** untuk penyewaan perlengkapan camping dan ke
 
 | Splash Screen | Halaman Login | Halaman Register | Katalog Alat (GridView) |
 | :---: | :---: | :---: | :---: |
-| <img width="220" alt="Splash Screen" src="link_gambar_splash" /> | <img width="220" alt="Login" src="link_gambar_login" /> | <img width="220" alt="Register" src="link_gambar_register" /> | <img width="220" alt="Katalog" src="link_gambar_katalog" /> |
+| <img width="220" alt="Splash Screen" src="assets/screenshots/splash.png" /> | <img width="220" alt="Login" src="assets/screenshots/login.png" /> | <img width="220" alt="Register" src="assets/screenshots/register.png" /> | <img width="220" alt="Katalog" src="assets/screenshots/katalog.png" /> |
 
 | Detail Perlengkapan | Asisten AI (Input) | Asisten AI (Rekomendasi) | Profil & About |
 | :---: | :---: | :---: | :---: |
-| <img width="220" alt="Detail Produk" src="link_gambar_detail" /> | <img width="220" alt="Chat AI Input" src="link_gambar_ai_input" /> | <img width="220" alt="Chat AI Output" src="link_gambar_ai_output" /> | <img width="220" alt="Profil About" src="link_gambar_about" /> |
+| <img width="220" alt="Detail Produk" src="assets/screenshots/detail.png" /> | <img width="220" alt="Chat AI Input" src="assets/screenshots/ai_input.png" /> | <img width="220" alt="Chat AI Output" src="assets/screenshots/ai_output.png" /> | <img width="220" alt="Profil About" src="assets/screenshots/about.png" /> |
 
 ---
 
@@ -46,3 +46,13 @@ Demi menjaga keamanan kredensial, **file `.env` yang berisi API Key Google Gemin
 3. Isi variabel `GEMINI_API_KEY` di dalam file `.env` dengan kunci milik Anda:
    ```env
    GEMINI_API_KEY=MASUKKAN_API_KEY_GEMINI_ANDA
+
+
+
+
+
+
+
+
+
+   
